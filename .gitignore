@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Local data and outputs are intentionally excluded from the public release.
+data/
+results/
+outputs/
+runs/
+logs/
+checkpoints/
+cache/
+
+# Secrets and machine-specific files.
+.env
+API.txt
+*.key
+*.pem
+*.log
+
+# Operating system files.
+.DS_Store
+Thumbs.db
