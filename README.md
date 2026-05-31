@@ -2,13 +2,11 @@
 
 Lumbar-SurgLLM is a LoRA-adapted large language model for decision support in lumbar spine surgery, focusing on a binary choice between limited decompression/discectomy and lumbar fusion.
 
-This public repository contains the final inference code, a lightweight input template, and the final LoRA adapter checkpoint. It does not include patient records, evaluation results, development logs, API keys, or manuscript figures.
-
 ## Repository layout
 
 ```text
 Lumbar-SurgLLM/
-  examples/                    Synthetic input examples
+  examples/                    Example input files
   scripts/                     Command-line entry points
   src/lumbar_surgllm/          Inference, prompting, scoring, and evaluation code
   weights/lumbar-surgllm-lora/ Final LoRA adapter checkpoint
@@ -24,7 +22,6 @@ The model is intended for research on lumbar surgical decision support. It shoul
 git clone https://github.com/tangaode/Lumbar-SurgLLM.git
 cd Lumbar-SurgLLM
 python -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
 ```
@@ -60,7 +57,7 @@ Each input row is a JSON object. The fields below are a minimal template; additi
 
 ```json
 {
-  "case_id": "synthetic-001",
+  "case_id": "case-001",
   "demographics": {
     "age": 58,
     "sex": "female"
@@ -121,7 +118,7 @@ Each output row contains:
 
 ```json
 {
-  "case_id": "synthetic-001",
+  "case_id": "case-001",
   "predicted_surgery": "discectomy",
   "confidence": 0.91,
   "scores": {
@@ -155,10 +152,6 @@ Lumbar-SurgLLM uses a structured prompt that highlights the following clinical p
 - Stenosis, dural sac compression, or nerve compression alone does not automatically indicate fusion.
 - Responsible-level spondylolisthesis, dynamic instability, pars defect, endplate/Modic change with back pain, disc-space collapse, foraminal height loss, or destabilizing decompression support fusion.
 - Advanced age or comorbidities reduce the tendency toward fusion when a limited procedure is clinically adequate.
-
-## Privacy
-
-No patient-level data are included in this repository. The example file is synthetic and is provided only to demonstrate the expected schema.
 
 ## License
 

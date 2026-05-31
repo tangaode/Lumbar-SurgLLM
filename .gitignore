@@ -7,8 +7,6 @@ __pycache__/
 venv/
 env/
 
-# Local data and outputs are intentionally excluded from the public release.
-data/
 results/
 outputs/
 runs/
